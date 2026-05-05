@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wai Hong Brothers — Internal Tools</title>
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    --primary: #1e88e5;
+    --primary-dark: #1565c0;
+    --bg: #f0f2f5;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --open: #43a047;
+    --internal: #fb8c00;
+    --confidential: #e53935;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    padding: 28px 24px 36px 24px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  .header-inner {
+    max-width: 1100px; margin: auto;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand h1 {
+    margin: 0 0 4px 0; font-size: 22px; font-weight: 700; letter-spacing: -0.3px;
+  }
+  .brand .subtitle {
+    margin: 0; font-size: 14px; opacity: 0.92;
+  }
+  .lang-toggle {
+    display: flex; gap: 4px; background: rgba(255,255,255,0.15); padding: 3px; border-radius: 8px;
+  }
+  .lang-toggle button {
+    background: transparent; color: white;
+    border: none; padding: 7px 14px; cursor: pointer;
+    font-size: 13px; border-radius: 6px; font-weight: 600;
+    min-width: 56px;
+  }
+  .lang-toggle button.active {
+    background: white; color: var(--primary);
+  }
+
+  main { max-width: 1100px; margin: -16px auto 0 auto; padding: 0 24px 80px 24px; }
+
+  .legend {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    margin: 0 0 24px 0; font-size: 12px; color: var(--muted);
+    align-items: center;
+  }
+  .legend-label { font-weight: 600; }
+
+  h2.section-title {
+    font-size: 14px; color: var(--muted); margin: 24px 0 12px 0;
+    text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700;
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .tool-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.04);
+    text-decoration: none;
+    color: var(--text);
+    display: flex; flex-direction: column;
+    transition: transform 0.12s, box-shadow 0.12s;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .tool-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08), 0 8px 20px rgba(0,0,0,0.08);
+  }
+  .tool-card.coming-soon {
+    background: #fafbfc;
+    cursor: not-allowed;
+    opacity: 0.78;
+  }
+  .tool-card.coming-soon:hover { transform: none; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+
+  .tool-icon { font-size: 32px; margin-bottom: 8px; line-height: 1; }
+  .tool-name { font-size: 17px; font-weight: 700; margin: 0 0 4px 0; color: var(--text); }
+  .tool-desc { font-size: 13px; color: var(--muted); margin: 0 0 12px 0; flex: 1; line-height: 1.5; }
+  .tool-cta {
+    align-self: flex-start;
+    background: var(--primary); color: white;
+    padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600;
+    margin-top: auto;
+  }
+  .tool-card.coming-soon .tool-cta { background: #9ca3af; }
+
+  .badge {
+    position: absolute; top: 14px; right: 14px;
+    padding: 3px 9px; font-size: 11px; font-weight: 700;
+    border-radius: 12px; letter-spacing: 0.3px;
+  }
+  .badge.open        { background: #e6f4ea; color: var(--open); }
+  .badge.internal    { background: #fff3e0; color: var(--internal); }
+  .badge.confidential{ background: #ffebee; color: var(--confidential); }
+  .badge.soon        { background: #eef2ff; color: #4f46e5; }
+
+  .legend .badge { position: static; }
+
+  .disclaimer {
+    background: #fff8e1;
+    border: 1px solid #ffe0a3;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #6b4f00;
+    margin: 24px 0 0 0;
+  }
+  .disclaimer b { color: #8a5a00; }
+
+  footer {
+    margin-top: 48px;
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+  }
+  footer .meta { margin-top: 6px; opacity: 0.75; }
+
+  /* Bilingual */
+  .lang-cn { display: none; }
+  body.cn .lang-en { display: none; }
+  body.cn .lang-cn { display: block; }
+  body.cn .legend .lang-cn { display: inline; }
+  body.cn .lang-cn-inline { display: inline; }
+  .lang-cn-inline { display: none; }
+  body.cn .lang-en-inline { display: none; }
+  .lang-en-inline { display: inline; }
+
+  @media (max-width: 600px) {
+    header { padding: 22px 16px 30px 16px; }
+    .brand h1 { font-size: 19px; }
+    main { padding: 0 16px 80px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Wai Hong Brothers</h1>
+      <p class="subtitle lang-en">Internal Tools</p>
+      <p class="subtitle lang-cn">内部工具集</p>
+    </div>
+    <div class="lang-toggle">
+      <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+      <button id="btn-cn" onclick="setLang('cn')">中文</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <div class="legend">
+    <span class="legend-label lang-en">Sensitivity:</span>
+    <span class="legend-label lang-cn">敏感等级：</span>
+    <span class="badge open">🟢 <span class="lang-en-inline">Open</span><span class="lang-cn-inline">公开</span></span>
+    <span class="badge internal">🟡 <span class="lang-en-inline">Internal</span><span class="lang-cn-inline">内部</span></span>
+    <span class="badge confidential">🔴 <span class="lang-en-inline">Confidential</span><span class="lang-cn-inline">机密</span></span>
+  </div>
+
+  <!-- ============ LIVE TOOLS ============ -->
+  <h2 class="section-title lang-en">Available Tools</h2>
+  <h2 class="section-title lang-cn">可用工具</h2>
+
+  <div class="tools-grid">
+
+    <a href="https://waihongbrothers.github.io/whb-site-photo-tool/" target="_blank" class="tool-card">
+      <span class="badge internal">🟡 Internal</span>
+      <div class="tool-icon">📷</div>
+      <h3 class="tool-name lang-en">Site Photo Tool</h3>
+      <h3 class="tool-name lang-cn">现场照片标注工具</h3>
+      <p class="tool-desc lang-en">Mark up site inspection photos to show customers / colleagues which work needs to be done. Generates a PSTC image ready to send.</p>
+      <p class="tool-desc lang-cn">Inspection 后画图标注，让顾客/同事清楚知道要做什么工作。生成 PSTC 图直接发出。</p>
+      <span class="tool-cta lang-en">Open Tool →</span>
+      <span class="tool-cta lang-cn">打开工具 →</span>
+    </a>
+
+    <a href="https://waihongbrothers.github.io/watermark-tool/" target="_blank" class="tool-card">
+      <span class="badge internal">🟡 Internal</span>
+      <div class="tool-icon">🖼️</div>
+      <h3 class="tool-name lang-en">Watermark Tool</h3>
+      <h3 class="tool-name lang-cn">水印工具</h3>
+      <p class="tool-desc lang-en">Add a watermark to any photo before sending it externally (customers / non-WHB parties). Required before any external sharing.</p>
+      <p class="tool-desc lang-cn">发图给 external（顾客或公司以外的人）之前，必须先加水印。对外分享前一律使用。</p>
+      <span class="tool-cta lang-en">Open Tool →</span>
+      <span class="tool-cta lang-cn">打开工具 →</span>
+    </a>
+
+  </div>
+
+  <!-- ============ COMING SOON ============ -->
+  <h2 class="section-title lang-en" style="margin-top:36px;">Coming Soon</h2>
+  <h2 class="section-title lang-cn" style="margin-top:36px;">即将上线</h2>
+
+  <div class="tools-grid">
+
+    <div class="tool-card coming-soon">
+      <span class="badge confidential">🔴 Confidential</span>
+      <div class="tool-icon">💰</div>
+      <h3 class="tool-name lang-en">Material Price Masterlist</h3>
+      <h3 class="tool-name lang-cn">材料价格总表</h3>
+      <p class="tool-desc lang-en">Centralised reference for all material costs and supplier rates. Access restricted to project, sales and procurement teams.</p>
+      <p class="tool-desc lang-cn">所有材料成本和供应商价格的中央参考。仅 project / sales / 采购团队可使用。</p>
+      <span class="tool-cta lang-en">Coming Soon</span>
+      <span class="tool-cta lang-cn">即将上线</span>
+    </div>
+
+    <div class="tool-card coming-soon">
+      <span class="badge confidential">🔴 Confidential</span>
+      <div class="tool-icon">📊</div>
+      <h3 class="tool-name lang-en">Project Costing Calculator</h3>
+      <h3 class="tool-name lang-cn">项目成本计算工具</h3>
+      <p class="tool-desc lang-en">Standardised costing logic for quotations and proforma invoices. Replaces manual Excel calculations.</p>
+      <p class="tool-desc lang-cn">报价 / proforma invoice 的标准成本计算。取代手动 Excel 计算。</p>
+      <span class="tool-cta lang-en">Coming Soon</span>
+      <span class="tool-cta lang-cn">即将上线</span>
+    </div>
+
+  </div>
+
+  <!-- ============ DISCLAIMER ============ -->
+  <div class="disclaimer">
+    <div class="lang-en">
+      <b>⚠ Confidentiality Notice:</b>
+      These tools and the information they generate are for use exclusively by Wai Hong Brothers Sdn Bhd, its subsidiaries and employees. Do not share these URLs, screenshots, or any output with anyone outside the company without prior approval.
+    </div>
+    <div class="lang-cn">
+      <b>⚠ 保密声明：</b>
+      此工具及其产出的资料仅供 Wai Hong Brothers Sdn Bhd 及其子公司、员工内部使用。未经批准，请勿将工具 URL、截图或任何产出分享给公司以外的人士。
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="lang-en">Wai Hong Brothers Sdn Bhd · Maintained by COO Office</div>
+  <div class="lang-cn">Wai Hong Brothers Sdn Bhd · COO 办公室维护</div>
+  <div class="meta">
+    <span class="lang-en">For tool requests or issues, contact </span>
+    <span class="lang-cn">如需新工具或回报问题，请联络 </span>
+    <b>Lychee</b>
+  </div>
+</footer>
+
+<script>
+  function setLang(lang) {
+    if (lang === 'cn') {
+      document.body.classList.add('cn');
+      document.getElementById('btn-cn').classList.add('active');
+      document.getElementById('btn-en').classList.remove('active');
+      document.documentElement.lang = 'zh';
+    } else {
+      document.body.classList.remove('cn');
+      document.getElementById('btn-en').classList.add('active');
+      document.getElementById('btn-cn').classList.remove('active');
+      document.documentElement.lang = 'en';
+    }
+    try { localStorage.setItem('whb_hub_lang', lang); } catch (e) {}
+  }
+  try {
+    const saved = localStorage.getItem('whb_hub_lang');
+    if (saved === 'cn') setLang('cn');
+  } catch (e) {}
+</script>
+
+</body>
+</html>
